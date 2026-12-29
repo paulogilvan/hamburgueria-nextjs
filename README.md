@@ -2,7 +2,7 @@
 
 Site de hamburgueria com cardápio e carrinho de compras, feito em Next.js, Prisma e PostgreSQL.
 
-![Página inicial da Hamburgueria, com o X-Tudo em destaque, o cardápio com seis hambúrgueres e o rodapé](docs/hamburgueria.jpg)
+![Página inicial da Hamburgueria, com o X-Tudo em destaque, o cardápio com seis hambúrgueres e o rodapé](img/hamburgueria.jpg)
 
 ## O que o site faz
 
