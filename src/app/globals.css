@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bagel Fat One", "Onest Variable", sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Azul de lanchonete + mostarda. Para mudar a identidade, troque só estes valores. */
+:root {
+  --radius: 0.875rem;
+  --background: #ffffff;
+  --foreground: #14204a;
+  --card: #ffffff;
+  --card-foreground: #14204a;
+  --popover: #ffffff;
+  --popover-foreground: #14204a;
+  --primary: #ffc629;
+  --primary-foreground: #14204a;
+  --secondary: #dce8fa;
+  --secondary-foreground: #14204a;
+  --muted: #dce8fa;
+  --muted-foreground: #4b5880;
+  --accent: #c8d9f5;
+  --accent-foreground: #14204a;
+  --destructive: #c22a18;
+  --border: #c8d9f5;
+  --input: #c8d9f5;
+  --ring: #1b3fab;
+  --brand: #1b3fab;
+  --brand-foreground: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

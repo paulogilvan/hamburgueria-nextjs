@@ -1,0 +1,58 @@
+name: hamburgueria
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      # Senha só para desenvolvimento: o banco aceita conexões apenas deste computador
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hamburgueria
+    ports:
+      # 5433 para não brigar com um PostgreSQL já instalado na 5432
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dados-do-banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d hamburgueria"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/hamburgueria?schema=public
+      NEXT_PUBLIC_BASE_URL: http://localhost:3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    develop:
+      # Com "up --watch", o que você salva aparece no site na hora
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+          ignore:
+            - generated/
+        - action: sync
+          path: ./public
+          target: /app/public
+        - action: sync+restart
+          path: ./prisma/seed.ts
+          target: /app/prisma/seed.ts
+        - action: rebuild
+          path: ./prisma/schema.prisma
+        - action: rebuild
+          path: ./prisma/migrations
+        - action: rebuild
+          path: ./next.config.ts
+        - action: rebuild
+          path: ./package-lock.json
+
+volumes:
+  dados-do-banco:
